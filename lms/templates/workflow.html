@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}Workflow Study Guide{% endblock %}{% block body %}<h1>Workflow Study Guide</h1><p>Follow these steps to operate the Learning Management System and interpret the research demonstrator responsibly.</p><ol class="steps">
+<li><strong>Install</strong> — Create a virtual environment, install requirements, start the LMS server and research dashboard in separate terminals.</li>
+<li><strong>Provision staff</strong> — Run <code>python scripts/create_admin.py</code> from the project root; use unique strong credentials. Staff can assign educator roles inside the educator centre.</li>
+<li><strong>Review content</strong> — For both courses, examine lesson notes and 50 weekly MCQs for content accuracy, difficulty, assessment validity and outcomes alignment. Approve each item; enable the mandatory approval flag for managed assessment use.</li>
+<li><strong>Register and enrol</strong> — Learners create accounts, log in, select courses and enrol.</li>
+<li><strong>Learn and assess</strong> — Open weekly lessons, practise, take formative 10-item quizzes, review answer rationales and track the highest module result.</li>
+<li><strong>Personalise</strong> — Topic recommendations highlight unattempted and sub-70%-mastery modules. Educators can curate approved resources. AI content generation remains a research feature unless reviewed and integrated safely.</li>
+<li><strong>Manage and report</strong> — Staff approve content and questions, monitor activity, download the gradebook and review course completion records.</li>
+<li><strong>Simulate a trial</strong> — Open the Streamlit Research Studio, select a sample size and seed, then inspect adaptive/control outcomes for both 12-week courses.</li>
+<li><strong>Examine 15 KPIs</strong> — Choose a course and arm, compare learning gain, retention, achievement, completion, engagement, satisfaction, risk, recommendation uptake and learning efficiency.</li>
+<li><strong>Assess CF</strong> — Compare synthetic to a separately collected legitimate reference for actual fidelity; synthetic-to-synthetic scores are only generator consistency checks. Independently evaluate predictive utility, subgroup fairness and privacy risks.</li>
+<li><strong>Export reproducible results</strong> — Download source-labelled CSV tables and PNG graphs; cite the generator, seed, formula definitions and simulation assumptions in any demonstration report.</li>
+<li><strong>Prepare research and deployment</strong> — Conduct ethics review, preregistration, human-study power analysis, security/accessibility review, encrypted HTTPS hosting, backup/restore and disaster recovery drills before real operation.</li>
+</ol><a href="/">Back to courses</a>{% endblock %}

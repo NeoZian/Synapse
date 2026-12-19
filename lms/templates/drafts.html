@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% block title %}Review LLM Drafts{% endblock %}{% block body %}
+<p class="crumb"><a href="/manage">Educator Centre</a> / Pending LLM drafts</p><h1>Review unverified local-model educational content</h1><div class="note">No LLM-generated educational text is shown as approved content until a human educator explicitly approves it. Review for hallucinations, bias, accessibility, alignment and attribution. Student identifiers do not enter the model prompt.</div>
+{% for draft in drafts %}
+<article class="card">
+<h3>Draft #{{draft.id}} · {{draft.module_id}}</h3><p class="sub">Origin: {{draft.model}} · Band: {{draft.band}} · Learner record: {{draft.user_id}} · {{draft.created_utc}}</p>
+<pre>{{draft.content}}</pre>
+<h3>Automated factual review (advisory)</h3>
+{% if draft.review %}
+  {% if draft.review.status == 'flagged' %}
+  <p class="pill bad">Flagged — educator review required</p>
+  {% elif draft.review.status == 'no_issues' %}
+  <p class="pill">No issues reported by the automated review</p>
+  {% else %}
+  <p class="pill bad">AI review unavailable — check manually</p>
+  {% endif %}
+  {% if draft.review.citation_warnings %}
+  <div class="error"><strong>Citation warnings</strong><ul>{% for warning in draft.review.citation_warnings %}<li>{{warning}}</li>{% endfor %}</ul></div>
+  {% endif %}
+  {% if draft.review.issues %}
+  <div class="error"><strong>Potential factual errors or unsupported claims</strong><ul>{% for issue in draft.review.issues %}<li><strong>{{issue.claim}}</strong><br>{{issue.reason}}</li>{% endfor %}</ul></div>
+  {% endif %}
+  <details><summary>Supplied course notes and citation IDs</summary><ul>{% for source in draft.review.sources %}<li><strong>[{{source.id}}]</strong> {{source.text}}</li>{% endfor %}</ul></details>
+{% else %}
+  <p class="pill">No automated review recorded for this draft</p>
+{% endif %}
+<p class="sub">The same local model performs this review and may miss or incorrectly flag claims. No automated result establishes factual correctness or replaces educator approval.</p>
+<form action="/manage/drafts/{{draft.id}}" method="post"><input type="hidden" name="csrf_token" value="{{csrf}}"><button name="status" value="approved">Approve for this learner</button><button class="muted" name="status" value="rejected">Reject</button></form>
+</article>
+{% else %}<p>No pending model drafts.</p>{% endfor %}{% endblock %}

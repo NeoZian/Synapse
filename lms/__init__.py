@@ -1,0 +1,1 @@
+"""Synapse LMS application package."""

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}{{course.title}}{% endblock %}{% block body %}
+<p class="crumb"><a href="/dashboard">My Dashboard</a> / Course</p><h1>{{course.title}}</h1><p class="sub">{{course.description}}</p><div class="stats"><div><strong>12</strong><span>Weeks</span></div><div><strong>600</strong><span>Draft MCQs</span></div><div><strong>{{scores|length}}</strong><span>Topics with scores</span></div></div>
+<div class="table"><table><thead><tr><th>Week</th><th>Learning module</th><th>Best quiz</th><th>Content review</th><th>Open</th></tr></thead><tbody>{% for m in weeks %}<tr><td>{{m.week}}</td><td>{{m.title}}</td><td>{% if scores.get(m.module_id) %}{{'%.0f'|format(scores[m.module_id].best_score)}}%{% else %}Not attempted{% endif %}</td><td>{{approved.get(m.module_id,'draft')}}</td><td><a href="/module/{{m.module_id}}">Study</a></td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
